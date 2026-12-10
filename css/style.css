@@ -1,0 +1,501 @@
+/* basic site colours and shared settings */
+:root {
+    --orange: #ffa51e;
+    --purple: #795394;
+    --deep-purple: #4e3267;
+    --black: #09090c;
+    --panel: #17151c;
+    --white: #f5f2f7;
+    --muted: #c4bdca;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+}
+
+.site-header {
+    min-height: 88px;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: rgba(9, 9, 12, 0.96);
+    border-bottom: 1px solid rgba(255, 165, 30, 0.25);
+    position: relative;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+}
+
+.brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.brand small {
+    display: block;
+    color: var(--orange);
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--orange);
+}
+
+/* home page hero */
+.hero {
+    min-height: min(720px, calc(100vh - 88px));
+    padding: 90px 9% 70px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background-image: linear-gradient(90deg, rgba(8, 8, 12, 0.82), rgba(8, 8, 12, 0.34)), linear-gradient(0deg, rgba(8, 8, 12, 0.45), transparent 45%), url("../images/home-background.webp");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--orange);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 7vw, 5.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--orange);
+}
+
+.hero-tagline {
+    margin: 24px 0 10px;
+    color: #e5d8ef;
+    font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+}
+
+.hero-intro {
+    max-width: 520px;
+    margin: 0 0 28px;
+    color: #eee9f0;
+    font-size: 1.05rem;
+}
+
+.button-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 20px;
+    background: var(--orange);
+    color: #171019;
+    border: 2px solid var(--orange);
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.button-link:hover {
+    background: transparent;
+    color: var(--orange);
+}
+
+.scroll-note {
+    position: absolute;
+    right: 6%;
+    bottom: 28px;
+    color: #eee9f0;
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.scroll-note span {
+    margin-left: 8px;
+    color: var(--orange);
+}
+
+.page-section {
+    padding: 76px 9%;
+}
+
+.about-section {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.7fr) 1.3fr;
+    gap: 50px;
+    align-items: start;
+    background: #111015;
+}
+
+.section-heading h2,
+.about-section h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+}
+
+.about-copy {
+    max-width: 700px;
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.games-section {
+    background: #0b0a0e;
+}
+
+.game-card {
+    margin-top: 28px;
+    padding: 28px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    background: linear-gradient(115deg, #21182b, #15131a 70%);
+    border-left: 4px solid var(--orange);
+}
+
+.card-kicker,
+.profile-label p {
+    margin: 0 0 5px;
+    color: var(--orange);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.game-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.8rem;
+}
+
+.game-card p:not(.card-kicker) {
+    max-width: 560px;
+    margin: 0;
+    color: var(--muted);
+}
+
+.text-link {
+    flex-shrink: 0;
+    color: var(--orange);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.text-link:hover,
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* team page */
+.team-main {
+    width: min(1120px, 88%);
+    margin: 0 auto;
+    padding: 65px 0 90px;
+}
+
+.team-intro {
+    max-width: 680px;
+    margin-bottom: 64px;
+}
+
+.team-intro h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.team-intro > p:last-child,
+.section-note {
+    color: var(--muted);
+}
+
+.roster-section {
+    margin-top: 54px;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-note {
+    margin: 8px 0 0;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.player-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 430px;
+}
+
+.profile-card {
+    min-height: 510px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: block;
+    background: #21182b;
+    border: 1px solid rgba(255, 165, 30, 0.35);
+}
+
+.profile-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.profile-label {
+    position: absolute;
+    right: 0;
+    bottom: 58px;
+    left: 0;
+    z-index: 1;
+    padding: 22px;
+    background: linear-gradient(0deg, rgba(8, 7, 11, 0.96), rgba(8, 7, 11, 0.72));
+}
+
+.profile-label h3 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+.bio-dropdown {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    background: rgba(10, 9, 13, 0.96);
+    border-top: 1px solid var(--orange);
+}
+
+.bio-dropdown summary {
+    padding: 14px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--orange);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.bio-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.bio-dropdown summary span {
+    font-size: 1.3rem;
+    transition: transform 0.2s ease;
+}
+
+.bio-dropdown[open] summary span {
+    transform: rotate(45deg);
+}
+
+.bio-content {
+    padding: 0 22px 20px;
+    color: var(--muted);
+}
+
+.bio-content h4 {
+    margin: 0 0 6px;
+    color: var(--white);
+}
+
+.bio-content p {
+    margin: 0;
+    font-size: 0.94rem;
+}
+
+.site-footer {
+    padding: 26px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: #07070a;
+    border-top: 1px solid rgba(121, 83, 148, 0.4);
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.footer-brand {
+    color: var(--white) !important;
+    font-weight: 700;
+}
+
+/* smaller screens */
+@media (max-width: 700px) {
+    .site-header {
+        padding: 10px 5%;
+    }
+
+    .brand {
+        gap: 8px;
+        font-size: 0.88rem;
+    }
+
+    .brand img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .site-nav {
+        gap: 16px;
+    }
+
+    .site-nav a {
+        font-size: 0.88rem;
+    }
+
+    .hero {
+        min-height: 650px;
+        min-height: 82svh;
+        padding: 75px 7% 90px;
+        background-position: 55% center;
+    }
+
+    .hero-intro {
+        font-size: 0.98rem;
+    }
+
+    .scroll-note {
+        left: 7%;
+        right: auto;
+    }
+
+    .page-section {
+        padding: 58px 7%;
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .game-card {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 24px;
+    }
+
+    .team-main {
+        width: 88%;
+        padding-top: 48px;
+    }
+
+    .team-intro {
+        margin-bottom: 48px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        min-height: 480px;
+    }
+
+    .player-grid {
+        max-width: none;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .site-nav {
+        padding-left: 54px;
+    }
+
+    .hero {
+        min-height: 75svh;
+        background-position: 58% center;
+    }
+}
