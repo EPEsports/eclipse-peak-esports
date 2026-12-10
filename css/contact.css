@@ -1,0 +1,134 @@
+/* contact page layout and form styles */
+.contact-main {
+    width: min(1080px, 88%);
+    margin: 0 auto;
+    padding: 68px 0 90px;
+}
+
+.contact-intro {
+    max-width: 680px;
+    margin-bottom: 48px;
+}
+
+.contact-intro h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.contact-intro > p:last-child {
+    color: var(--muted);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 48px;
+    align-items: start;
+}
+
+.contact-info {
+    padding: 30px;
+    background: linear-gradient(145deg, #21182b, #15131a 75%);
+    border-left: 4px solid var(--orange);
+}
+
+.contact-info h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.contact-info > p:not(.card-kicker) {
+    color: var(--muted);
+}
+
+.contact-email {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--orange);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.contact-info .contact-note {
+    margin-top: 28px;
+    font-size: 0.88rem;
+}
+
+.contact-form {
+    display: grid;
+    gap: 10px;
+}
+
+.contact-form label {
+    margin-top: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--white);
+    background: #17151c;
+    border: 1px solid rgba(196, 189, 202, 0.3);
+    border-radius: 3px;
+    font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #918a98;
+}
+
+.contact-submit {
+    justify-self: start;
+    margin-top: 12px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.form-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+@media (max-width: 700px) {
+    .contact-main {
+        padding: 48px 0 64px;
+    }
+
+    .contact-intro {
+        margin-bottom: 34px;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .contact-info {
+        padding: 24px;
+    }
+
+    .contact-submit {
+        justify-self: stretch;
+        justify-content: center;
+    }
+}

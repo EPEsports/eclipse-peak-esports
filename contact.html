@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Eclipse Peak Esports about joining the team, coaching, or anything else.">
+    <title>Contact | Eclipse Peak Esports</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+<body class="contact-page">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Eclipse Peak Esports home">
+            <img src="images/logo.webp" alt="Eclipse Peak Esports logo">
+            <span>Eclipse Peak <small>Esports</small></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="team.html">Team</a>
+            <a class="active" href="contact.html" aria-current="page">Contact</a>
+        </nav>
+    </header>
+
+    <main class="contact-main">
+        <section class="contact-intro">
+            <p class="eyebrow">Get in touch</p>
+            <h1>Contact us</h1>
+            <p>Interested in joining Eclipse Peak, working with us, or just have a question? Send us a message.</p>
+        </section>
+
+        <section class="contact-layout" aria-label="Contact options">
+            <div class="contact-info">
+                <p class="card-kicker">Email</p>
+                <h2>Send us a note.</h2>
+                <p>The easiest way to reach us is by email. Choose what you're contacting us about and we'll get back as soon as possible!</p>
+                <a class="contact-email" href="mailto:eclipsepeakesports@gmail.com">eclipsepeakesports@gmail.com</a>
+                <p class="contact-note">The form opens your email app with the message filled in. You'll be able to review it before sending.</p>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+                <label for="contact-type">What are you contacting us about?</label>
+                <select id="contact-type" name="contact-type" required>
+                    <option value="Player application">Joining as a player</option>
+                    <option value="Coaching inquiry">Coaching</option>
+                    <option value="General inquiry">Something else</option>
+                </select>
+
+                <label for="contact-name">Your name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name" required>
+
+                <label for="contact-email">Your email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+
+                <button class="button-link contact-submit" type="submit">Prepare email <span aria-hidden="true">→</span></button>
+                <p class="form-note" id="form-note" aria-live="polite">This will open your default email app. It won't send anything automatically.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="index.html">Eclipse Peak Esports</a>
+        <p>© 2026 Eclipse Peak Esports</p>
+        <a href="mailto:eclipsepeakesports@gmail.com">Email us</a>
+    </footer>
+
+    <script>
+        // prepare an email with the selected contact topic
+        const contactForm = document.querySelector("#contact-form");
+
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const contactType = document.querySelector("#contact-type").value;
+            const name = document.querySelector("#contact-name").value.trim();
+            const email = document.querySelector("#contact-email").value.trim();
+            const message = document.querySelector("#contact-message").value.trim();
+
+            const subject = "Eclipse Peak Esports - " + contactType;
+            const body = "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message;
+            const mailtoLink = "mailto:eclipsepeakesports@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+            window.location.href = mailtoLink;
+        });
+    </script>
+</body>
+</html>
