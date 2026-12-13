@@ -1,4 +1,6 @@
+
 /* contact page layout and form styles */
+
 .contact-main {
     width: min(1080px, 88%);
     margin: 0 auto;
@@ -21,25 +23,37 @@
     color: var(--muted);
 }
 
+/* main contact layout */
+
 .contact-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 48px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: stretch;
 }
 
-.contact-info {
+.contact-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-info,
+.player-form {
+    flex: 1;
     padding: 30px;
     background: linear-gradient(145deg, #21182b, #15131a 75%);
     border-left: 4px solid var(--orange);
 }
 
-.contact-info h2 {
+.contact-info h2,
+.player-form h2 {
     margin: 0 0 12px;
     font-size: clamp(1.7rem, 3vw, 2.3rem);
 }
 
-.contact-info > p:not(.card-kicker) {
+.contact-info > p:not(.card-kicker),
+.player-form > p:not(.card-kicker) {
     color: var(--muted);
 }
 
@@ -51,14 +65,20 @@
     overflow-wrap: anywhere;
 }
 
-.contact-info .contact-note {
+.contact-info .contact-note,
+.player-form .contact-note {
     margin-top: 28px;
     font-size: 0.88rem;
 }
 
+/* contact form */
+
 .contact-form {
     display: grid;
     gap: 10px;
+    padding: 30px;
+    background: linear-gradient(145deg, #21182b, #15131a 75%);
+    border-left: 4px solid var(--orange);
 }
 
 .contact-form label {
@@ -109,6 +129,8 @@
     font-size: 0.82rem;
 }
 
+/* smaller screens */
+
 @media (max-width: 700px) {
     .contact-main {
         padding: 48px 0 64px;
@@ -123,7 +145,9 @@
         gap: 28px;
     }
 
-    .contact-info {
+    .contact-info,
+    .player-form,
+    .contact-form {
         padding: 24px;
     }
 
